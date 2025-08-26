@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package coffeeshop;
+
+option go_package = "github.com/abayxxx/protobuf_example/coffeeshop/v1;coffeeshop";
+
+service CoffeeShop {
+  rpc GetMenu (MenuRequest) returns (stream MenuResponse);
+  rpc PlaceOrder (OrderRequest) returns (OrderResponse);
+}
+
+message MenuRequest {
+  string location = 1;
+}
+
+message MenuResponse {
+  repeated CoffeeItem items = 1;
+}
+
+message CoffeeItem {
+  string name = 1;
+  string description = 2;
+  double price = 3;
+}
+
+message OrderRequest {
+  string customer_name = 1;
+  repeated CoffeeItem items = 2;
+}
+message OrderResponse {
+  string order_id = 1;
+  string status = 2;
+  double total_price = 3;
+}
+
